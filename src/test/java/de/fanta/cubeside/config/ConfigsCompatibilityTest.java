@@ -32,6 +32,7 @@ class ConfigsCompatibilityTest {
         Configs.Generic.FastJoinButtonPort.setIntegerValue(24444);
         Configs.Chat.TimeStampColor.setIntegerValue(0x80112233);
         Configs.Chat.ChatMessageLimit.setIntegerValue(54321);
+        Configs.ChunkLoading.FakeViewDistance.setIntegerValue(21);
         Configs.HitBox.RainbowEntityHitBoxColorList.setColors(List.of(
                 ArgbColor.fromColor(0x00FF0004), ArgbColor.fromColor(0xFF112233)));
         Configs.HitBox.RainbowEntityHitBoxSpeed.setDoubleValue(0.37);
@@ -43,6 +44,9 @@ class ConfigsCompatibilityTest {
         List<String> removedOptions = List.of("WoodStriping", "CreateGrassPath", "SignEdit");
         JsonObject legacy = expected.deepCopy();
         removedOptions.forEach(option -> legacy.getAsJsonObject("Generic").addProperty(option, false));
+        legacy.getAsJsonObject("Generic").addProperty("ClickableTpaMessage", true);
+        legacy.getAsJsonObject("Generic").addProperty("TpaSound", true);
+        legacy.getAsJsonObject("ChunkLoading").addProperty("UnloadChunks", false);
         Path input = temporaryDirectory.resolve("input.json");
         Files.writeString(input, new GsonBuilder().setPrettyPrinting().create().toJson(legacy));
 
@@ -54,6 +58,10 @@ class ConfigsCompatibilityTest {
         JsonObject actual = JsonParser.parseString(Files.readString(output)).getAsJsonObject();
         assertEquals(expected, actual);
         removedOptions.forEach(option -> assertFalse(actual.getAsJsonObject("Generic").has(option), option));
+        assertFalse(actual.getAsJsonObject("Generic").has("ClickableTpaMessage"));
+        assertFalse(actual.getAsJsonObject("Generic").has("TpaSound"));
+        assertFalse(actual.getAsJsonObject("ChunkLoading").has("UnloadChunks"));
+        assertEquals(21, actual.getAsJsonObject("ChunkLoading").get("FakeViewDistance").getAsInt());
         assertEquals(1, actual.get("config_version").getAsInt());
         assertTrue(actual.getAsJsonObject("Hitbox").has("ShowHitBox"));
         assertTrue(actual.getAsJsonObject("MiningAssistent").has("MiningAssistentStartX"));

@@ -27,8 +27,6 @@ public final class CubesideSettings {
                                 Configs.Generic.ShowAdditionalRepairCosts, Configs.Generic.AFKPling),
                         group("cubeside.settings.group.misc",
                                 Configs.Fun.DisableChristmasChest, Configs.Fixes.SimpleSignGlow),
-                        group("cubeside.settings.group.teleport",
-                                Configs.Generic.ClickableTpaMessage, Configs.Generic.TpaSound),
                         group("cubeside.settings.group.fastJoin",
                                 Configs.Generic.FastJoinButtonText, Configs.Generic.FastJoinButtonIP,
                                 Configs.Generic.FastJoinButtonPort))),

@@ -40,8 +40,6 @@ public final class Configs {
         public static final ConfigBoolean ShowInvisibleArmorstands = bool("ShowInvisibleArmorstands", true, "options.cubeside.showinvisiblearmorstands");
         public static final ConfigBoolean ShowInvisibleEntitiesInSpectator = bool("ShowInvisibleEntitiesInSpectator", true, "options.cubeside.showinvisibleentitiesinspectator");
         public static final ConfigBoolean AFKPling = bool("AFKPling", false, "options.cubeside.afkpling");
-        public static final ConfigBoolean ClickableTpaMessage = bool("ClickableTpaMessage", true, "options.cubeside.clickabletpamessage");
-        public static final ConfigBoolean TpaSound = bool("TpaSound", true, "options.cubeside.tpasound");
         public static final ConfigBoolean GamemodeSwitcher = bool("GamemodeSwitcher", true, "options.cubeside.gamemodeswitcher");
         public static final ConfigBoolean ActionBarShadow = bool("ActionBarShadow", true, "options.cubeside.actionbarshadow");
         public static final ConfigBoolean ShowAdditionalRepairCosts = bool("ShowAdditionalRepairCosts", false, "options.cubeside.showadditionalrepaircosts");
@@ -51,7 +49,7 @@ public final class Configs {
 
         public static final List<ConfigValue<?>> OPTIONS = List.of(
                 ThirdPersonElytra, ElytraAlarm, ShowInvisibleArmorstands, ShowInvisibleEntitiesInSpectator,
-                AFKPling, ClickableTpaMessage, TpaSound, GamemodeSwitcher, ActionBarShadow,
+                AFKPling, GamemodeSwitcher, ActionBarShadow,
                 ShowAdditionalRepairCosts,
                 FastJoinButtonText, FastJoinButtonIP, FastJoinButtonPort);
     }
@@ -74,9 +72,8 @@ public final class Configs {
 
     public static final class ChunkLoading {
         public static final ConfigBoolean FullVerticalView = bool("FullVerticalView", true, "options.cubeside.fullverticalview");
-        public static final ConfigBoolean UnloadChunks = bool("UnloadChunks", true, "options.cubeside.unloadchunks");
         public static final ConfigInteger FakeViewDistance = integer("FakeViewDistance", 32, 1, 64, true, "options.cubeside.fakeviewdistance");
-        public static final List<ConfigValue<?>> OPTIONS = List.of(FullVerticalView, UnloadChunks, FakeViewDistance);
+        public static final List<ConfigValue<?>> OPTIONS = List.of(FullVerticalView, FakeViewDistance);
     }
 
     public static final class Fun {

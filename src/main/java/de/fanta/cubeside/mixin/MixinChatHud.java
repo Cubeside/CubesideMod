@@ -22,7 +22,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
 import net.minecraft.client.multiplayer.chat.GuiMessageSource;
 import net.minecraft.client.multiplayer.chat.GuiMessageTag;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MessageSignature;
@@ -161,161 +160,6 @@ public abstract class MixinChatHud implements ChatHudMethods {
             }
         }
 
-        if (Configs.Generic.ClickableTpaMessage.getBooleanValue()) {
-            String tpamessage = componentIn.getString();
-            String[] args2 = tpamessage.split(" ", 2);
-            String[] args5 = tpamessage.split(" ", 5);
-            String[] args6 = tpamessage.split(" ", 6);
-            MutableComponent component = Component.literal("");
-            if (args2.length == 2) {
-                MutableComponent name = Component.literal(args2[0]);
-                name.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff592").result().get()));
-                MutableComponent accept = Component.literal("[Annehmen]");
-                accept.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#119e1d").result().get()).withClickEvent(new ClickEvent.RunCommand("/tpaccept")));
-                MutableComponent deny = Component.literal(" [Ablehnen]");
-                deny.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#9e1139").result().get()).withClickEvent(new ClickEvent.RunCommand("/tpdeny")));
-
-                if (args2[1].startsWith("fragt, ob er sich zu dir teleportieren darf.")) {
-                    component.append(name);
-                    MutableComponent message = Component.literal(" möchte sich zu dir teleportieren.\n");
-                    message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message);
-                    component.append(accept);
-                    component.append(deny);
-
-                    if (Configs.Generic.TpaSound.getBooleanValue()) {
-                        if (minecraft.player != null) {
-                            Vec3 pos = minecraft.player.position();
-                            minecraft.level.playLocalSound(pos.x, pos.y, pos.z, SoundEvent.createVariableRangeEvent(Identifier.parse("block.note_block.flute")), SoundSource.PLAYERS, 20.0f, 0.5f, false);
-                        }
-                    }
-
-                    componentIn = component;
-                }
-
-                if (args2[1].startsWith("fragt, ob du dich zu ihm teleportieren möchtest.")) {
-                    component.append(name);
-                    MutableComponent message = Component.literal(" möchte, dass du dich zu ihm teleportierst.\n");
-                    message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message);
-                    component.append(accept);
-                    component.append(deny);
-
-                    if (Configs.Generic.TpaSound.getBooleanValue()) {
-                        if (minecraft.player != null) {
-                            Vec3 pos = minecraft.player.position();
-                            minecraft.level.playLocalSound(pos.x, pos.y, pos.z, SoundEvent.createVariableRangeEvent(Identifier.parse("block.note_block.flute")), SoundSource.PLAYERS, 20.0f, 0.5f, false);
-                        }
-                    }
-
-                    componentIn = component;
-                }
-
-                if (args2[1].startsWith("hat deine Teleportierungsanfrage angenommen.")) {
-                    component.append(name);
-                    MutableComponent message = Component.literal(" hat deine Teleportierungsanfrage");
-                    message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message);
-                    MutableComponent message2 = Component.literal(" angenommen.");
-                    message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#119e1d").result().get()));
-                    component.append(message2);
-                    componentIn = component;
-                }
-
-                if (args2[1].startsWith("hat deine Teleportierungsanfrage abgelehnt.")) {
-                    component.append(name);
-                    MutableComponent message = Component.literal(" hat deine Teleportierungsanfrage");
-                    message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message);
-                    MutableComponent message2 = Component.literal(" abgelehnt.");
-                    message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#9e1139").result().get()));
-                    component.append(message2);
-                    componentIn = component;
-                }
-            }
-            if (args5.length == 5) {
-                MutableComponent name = Component.literal(args6[4].replace(".", ""));
-                name.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff592").result().get()));
-
-                if (tpamessage.startsWith("Du teleportierst dich zu")) {
-                    MutableComponent message1 = Component.literal("Du wirst zu ");
-                    message1.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message1);
-                    component.append(name);
-                    MutableComponent message2 = Component.literal(" teleportiert.");
-                    message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message2);
-                    componentIn = component;
-                }
-            }
-
-            if (args6.length == 6) {
-                MutableComponent name = Component.literal(args6[4].replace(".", ""));
-                name.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff592").result().get()));
-                if (tpamessage.startsWith("Eine Anfrage wurde an")) {
-                    MutableComponent message1 = Component.literal("Du hast eine Anfrage an ");
-                    message1.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message1);
-                    component.append(name);
-                    MutableComponent message2 = Component.literal(" gesendet.");
-                    message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message2);
-                    componentIn = component;
-                }
-
-                if (tpamessage.startsWith("Diese Anfrage wird nach")) {
-                    MutableComponent message1 = Component.literal("Diese Anfrage wird in ");
-                    message1.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message1);
-                    component.append(name);
-                    MutableComponent seconds = Component.literal(" Sekunden ");
-                    seconds.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff592").result().get()));
-                    component.append(seconds);
-                    MutableComponent message2 = Component.literal("ablaufen.");
-                    message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                    component.append(message2);
-                    componentIn = component;
-                }
-
-            }
-            if (tpamessage.equals("Teleportation läuft...")) {
-                MutableComponent message = Component.literal("Teleportation läuft...");
-                message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                component.append(message);
-                componentIn = component;
-            }
-
-            if (tpamessage.equals("Du hast die Teleportierungsanfrage abgelehnt.")) {
-                MutableComponent message1 = Component.literal("Du hast die Teleportierungsanfrage");
-                message1.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                component.append(message1);
-                MutableComponent message2 = Component.literal(" abgelehnt.");
-                message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#9e1139").result().get()));
-                component.append(message2);
-                componentIn = component;
-            }
-
-            if (tpamessage.equals("Du hast die Teleportierungsanfrage angenommen.")) {
-                MutableComponent message1 = Component.literal("Du hast die Teleportierungsanfrage");
-                message1.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                component.append(message1);
-                MutableComponent message2 = Component.literal(" angenommen.");
-                message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#119e1d").result().get()));
-                component.append(message2);
-                componentIn = component;
-            }
-
-            if (tpamessage.equals("Fehler: Du hast keine Teleportierungsanfragen.")) {
-                MutableComponent message = Component.literal("Fehler: ");
-                message.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#9e1139").result().get()));
-                component.append(message);
-                MutableComponent message2 = Component.literal("Du hast keine Teleportierungsanfrage.");
-                message2.setStyle(Style.EMPTY.withColor(TextColor.parseColor("#2ff5db").result().get()));
-                component.append(message2);
-                componentIn = component;
-            }
-        }
-
         if (Configs.Chat.ChatTimeStamps.getBooleanValue()) {
             MutableComponent component = Component.literal("");
             MutableComponent timestamp = Component.literal(getChatTimestamp() + " ");
@@ -366,15 +210,6 @@ public abstract class MixinChatHud implements ChatHudMethods {
     private void resetDuplicateMessageState(boolean clearHistory, CallbackInfo ci) {
         duplicateMessageTracker.reset();
         clearPendingMessage();
-    }
-
-    @Inject(method = "addServerSystemMessage(Lnet/minecraft/network/chat/Component;)V", at = @At("HEAD"), cancellable = true)
-    private void addMessage(Component message, CallbackInfo ci) {
-        if (Configs.Generic.ClickableTpaMessage.getBooleanValue()) {
-            if (message.getString().equals("Du kannst diese Anfrage mit /tpdeny ablehnen.") || message.getString().equals("Du kannst die Teleportationsanfrage mit /tpaccept annehmen.") || message.getString().equals("Du kannst die Anfrage mit /tpacancel ablehnen.")) {
-                ci.cancel();
-            }
-        }
     }
 
     @Inject(method = "addRecentChat", at = @At("HEAD"))
