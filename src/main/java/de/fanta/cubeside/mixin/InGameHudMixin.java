@@ -2,12 +2,10 @@ package de.fanta.cubeside.mixin;
 
 import de.fanta.cubeside.config.Configs;
 import de.fanta.cubeside.util.FlashColorScreen;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.network.chat.Component;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,8 +23,8 @@ public abstract class InGameHudMixin {
         }
     }
 
-    @Inject(method = "extractHotbarAndDecorations", at = @At(value = "RETURN", opcode = Opcodes.GETFIELD, args = { "log=false" }))
-    private void beforeRenderDebugScreen(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
+    @Inject(method = "extractHotbarAndDecorations", at = @At("RETURN"))
+    private void beforeRenderDebugScreen(GuiGraphicsExtractor context, CallbackInfo ci) {
         FlashColorScreen.onClientTick(context);
     }
 }

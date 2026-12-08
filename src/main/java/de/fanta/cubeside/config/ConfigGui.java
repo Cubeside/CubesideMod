@@ -196,8 +196,8 @@ public final class ConfigGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         if (colorPickerDialog == null) {
             graphics.centeredText(getFont(), title, width / 2, 12, 0xFFFFFFFF);
         }

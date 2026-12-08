@@ -255,7 +255,7 @@ public class Events {
             return false;
         }
         return transformer.value().transforms().stream()
-                .filter(transform -> transform.sound().equals(sound) && !transform.disallowedFaces().contains(face))
+                .filter(transform -> transform.sound().filter(sound::equals).isPresent() && !transform.disallowedFaces().contains(face))
                 .anyMatch(transform -> transform.blockStateProvider().value().getOptionalState(world, world.getRandom(), pos) != null);
     }
 

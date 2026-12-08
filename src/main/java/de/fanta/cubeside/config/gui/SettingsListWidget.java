@@ -90,7 +90,7 @@ public final class SettingsListWidget extends ContainerObjectSelectionList<Setti
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight() - 2, 0xAA202020);
             graphics.text(screen.getFont(), title.copy().withStyle(ChatFormatting.BOLD), getX() + 8, getY() + 7, 0xFFFFFFFF);
         }
@@ -140,7 +140,7 @@ public final class SettingsListWidget extends ContainerObjectSelectionList<Setti
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int controlWidth = Math.clamp(getWidth() / 2, 105, 190);
             control.setRectangle(controlWidth, 20, getX() + getWidth() - controlWidth - 8, getY() + 4);
 
@@ -157,7 +157,7 @@ public final class SettingsListWidget extends ContainerObjectSelectionList<Setti
             int labelMaxWidth = control.getX() - getX() - 20;
             String label = screen.getFont().plainSubstrByWidth(option.getDisplayName().getString(), Math.max(20, labelMaxWidth));
             graphics.text(screen.getFont(), label, getX() + 10, getY() + 10, 0xFFFFFFFF);
-            control.extractRenderState(graphics, mouseX, mouseY, delta);
+            control.extractRenderState(graphics);
         }
 
         @Override

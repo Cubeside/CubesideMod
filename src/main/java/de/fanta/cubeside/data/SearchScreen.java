@@ -72,7 +72,7 @@ public class SearchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
         this.extractBlurredBackground(context);
         this.extractMenuBackground(context);
 
@@ -104,11 +104,11 @@ public class SearchScreen extends Screen {
             addRenderableWidget(buttonWidget);
             buttonCache.add(buttonWidget);
         }
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor context) {
         // NOTHING :>
     }
 

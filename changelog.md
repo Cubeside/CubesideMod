@@ -1,3 +1,3 @@
-- Update to Minecraft 26.3
-- Update Fabric, Sodium, Mod Menu, and CubesideUtilsFabricClient dependencies
-- Adapt input handling and block interaction settings to Minecraft 26.3
+- Update to Minecraft 26.4
+- Update Fabric, Sodium, and Mod Menu dependencies
+- Adapt settings, chat, HUD, and block interactions to Minecraft 26.4

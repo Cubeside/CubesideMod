@@ -4,8 +4,10 @@ import com.mojang.blaze3d.platform.NativeImage;
 import de.fanta.cubeside.CubesideClientFabric;
 import java.awt.Color;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureContents;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 final class ColorWheelTexture {
     static final int SIZE = 256;
@@ -20,6 +22,16 @@ final class ColorWheelTexture {
             return;
         }
 
+        minecraft.getTextureManager().registerProvider(ID, new TextureProvider2d() {
+            @Override
+            public TextureContents prepareState(ResourceManager resources, Identifier id) {
+                return new TextureContents(createImage(), null);
+            }
+        });
+        registered = true;
+    }
+
+    private static NativeImage createImage() {
         NativeImage image = new NativeImage(SIZE, SIZE, true);
         double center = (SIZE - 1) / 2.0;
         double radius = center;
@@ -41,7 +53,6 @@ final class ColorWheelTexture {
             }
         }
 
-        minecraft.getTextureManager().register(ID, new DynamicTexture(() -> "Cubeside color wheel", image));
-        registered = true;
+        return image;
     }
 }

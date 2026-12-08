@@ -22,9 +22,9 @@
   "mixins": [ "cubeside.mixins.json" ],
   "accessWidener" : "cubeside.accesswidener",
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "fabric-api": ">=0.160.6",
-    "minecraft": ">=26.3",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.169.2",
+    "minecraft": "26.4.x",
     "cubesideutilsfabricclient": ">=1.1.2"
   }
 }

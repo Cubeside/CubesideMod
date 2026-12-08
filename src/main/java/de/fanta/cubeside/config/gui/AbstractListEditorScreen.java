@@ -139,8 +139,8 @@ abstract class AbstractListEditorScreen<T> extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(getFont(), title, width / 2, 16, 0xFFFFFFFF);
         if (draft.isEmpty()) {
             graphics.centeredText(getFont(), Component.translatable("cubeside.settings.list.empty"), width / 2, 54, 0xFFAAAAAA);

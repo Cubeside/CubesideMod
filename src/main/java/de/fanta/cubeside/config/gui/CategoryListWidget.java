@@ -58,14 +58,14 @@ public final class CategoryListWidget extends AbstractSelectionList<CategoryList
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             button.setRectangle(getWidth(), 20, getX(), getY() + 2);
             boolean selected = screen.selectedCategory() == index;
             button.active = !selected;
             button.setMessage(selected
                     ? Component.literal("◆ ").withStyle(ChatFormatting.AQUA).append(categories.get(index).title())
                     : categories.get(index).title());
-            button.extractRenderState(graphics, mouseX, mouseY, delta);
+            button.extractRenderState(graphics);
         }
 
         @Override

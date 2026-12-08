@@ -247,7 +247,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, getWidth(), getHeight(), 0x99000000);
         graphics.fill(panelX - 1, panelY - 1, panelX + panelWidth + 1, panelY + panelHeight + 1, 0xFFAAAAAA);
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF0202020);
@@ -264,7 +264,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
                 draft.selectedColor().map(color -> color.intValue).orElse(0xFF303030));
 
         for (AbstractWidget child : children) {
-            child.extractRenderState(graphics, mouseX, mouseY, delta);
+            child.extractRenderState(graphics);
         }
 
         if (draft.selectedColor().isEmpty()) {
@@ -314,7 +314,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             graphics.blit(ColorWheelTexture.ID, getX(), getY(), getRight(), getBottom(), 0.0F, 1.0F, 0.0F, 1.0F);
             if (!active) {
                 graphics.fill(getX(), getY(), getRight(), getBottom(), 0x88000000);
@@ -361,7 +361,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             int topColor = active ? colorModel.fullValueColor().intValue : 0xFF555555;
             graphics.fillGradient(getX(), getY(), getRight(), getBottom(), topColor, 0xFF000000);
             graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, 0xFFFFFFFF);
@@ -405,7 +405,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             graphics.fill(getX(), getY(), getRight(), getBottom(), 0xFF101010);
             graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, 0xFF777777);
 
@@ -415,7 +415,7 @@ public final class ColorPickerDialog extends AbstractContainerWidget {
             int end = Math.min(colors.size(), draft.scrollOffset() + draft.visibleRows());
             for (int index = draft.scrollOffset(); index < end; index++) {
                 int rowY = getY() + (index - draft.scrollOffset()) * LIST_ROW_HEIGHT;
-                renderRow(graphics, mouseX, mouseY, colors.get(index), index, rowY, contentRight);
+                renderRow(graphics, graphics.mouseX(), graphics.mouseY(), colors.get(index), index, rowY, contentRight);
             }
             graphics.disableScissor();
             renderScrollbar(graphics);
