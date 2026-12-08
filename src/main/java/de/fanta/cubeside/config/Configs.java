@@ -44,9 +44,6 @@ public final class Configs {
         public static final ConfigBoolean TpaSound = bool("TpaSound", true, "options.cubeside.tpasound");
         public static final ConfigBoolean GamemodeSwitcher = bool("GamemodeSwitcher", true, "options.cubeside.gamemodeswitcher");
         public static final ConfigBoolean ActionBarShadow = bool("ActionBarShadow", true, "options.cubeside.actionbarshadow");
-        public static final ConfigBoolean WoodStriping = bool("WoodStriping", true, "options.cubeside.woodstriping");
-        public static final ConfigBoolean CreateGrassPath = bool("CreateGrassPath", true, "options.cubeside.creategrasspath");
-        public static final ConfigBoolean SignEdit = bool("SignEdit", true, "options.cubeside.signedit");
         public static final ConfigBoolean ShowAdditionalRepairCosts = bool("ShowAdditionalRepairCosts", false, "options.cubeside.showadditionalrepaircosts");
         public static final ConfigString FastJoinButtonText = string("FastJoinButtonText", "Join Cubeside", "options.cubeside.fastjoinbuttontext");
         public static final ConfigString FastJoinButtonIP = string("FastJoinButtonIP", "cubeside.de", "options.cubeside.fastjoinbuttonip");
@@ -55,7 +52,7 @@ public final class Configs {
         public static final List<ConfigValue<?>> OPTIONS = List.of(
                 ThirdPersonElytra, ElytraAlarm, ShowInvisibleArmorstands, ShowInvisibleEntitiesInSpectator,
                 AFKPling, ClickableTpaMessage, TpaSound, GamemodeSwitcher, ActionBarShadow,
-                WoodStriping, CreateGrassPath, SignEdit, ShowAdditionalRepairCosts,
+                ShowAdditionalRepairCosts,
                 FastJoinButtonText, FastJoinButtonIP, FastJoinButtonPort);
     }
 

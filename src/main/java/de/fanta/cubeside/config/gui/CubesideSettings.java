@@ -25,8 +25,6 @@ public final class CubesideSettings {
                                 Configs.Generic.ShowInvisibleArmorstands, Configs.Generic.ShowInvisibleEntitiesInSpectator,
                                 Configs.Generic.GamemodeSwitcher, Configs.Generic.ActionBarShadow,
                                 Configs.Generic.ShowAdditionalRepairCosts, Configs.Generic.AFKPling),
-                        group("cubeside.settings.group.interaction",
-                                Configs.Generic.WoodStriping, Configs.Generic.CreateGrassPath, Configs.Generic.SignEdit),
                         group("cubeside.settings.group.misc",
                                 Configs.Fun.DisableChristmasChest, Configs.Fixes.SimpleSignGlow),
                         group("cubeside.settings.group.teleport",

@@ -13,9 +13,6 @@ public class KeyBinds {
     public static KeyMapping TOGGLE_SHOW_ENTITIES_IN_SPECTATOR_MODE;
     public static KeyMapping TOGGLE_MINING_ASSISTANT;
     public static KeyMapping SET_MINING_ASSISTANT_START_POINT;
-    public static KeyMapping WOOD_STRIPING;
-    public static KeyMapping CREATE_GRASS_PATH;
-    public static KeyMapping EDIT_SIGN;
 
     public void initKeys() {
         CATEGORY_CUBESIDE = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("cubeside", "cubeside"));
@@ -46,24 +43,6 @@ public class KeyBinds {
 
         SET_MINING_ASSISTANT_START_POINT = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.cubeside.setminingassistantstartpoint",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.UNKNOWN.getValue(),
-                CATEGORY_CUBESIDE));
-
-        WOOD_STRIPING = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.cubeside.woodstriping",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.UNKNOWN.getValue(),
-                CATEGORY_CUBESIDE));
-
-        CREATE_GRASS_PATH = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.cubeside.creategrasspath",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.UNKNOWN.getValue(),
-                CATEGORY_CUBESIDE));
-
-        EDIT_SIGN = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.cubeside.editsign",
                 InputConstants.Type.KEYBOARD,
                 InputConstants.UNKNOWN.getValue(),
                 CATEGORY_CUBESIDE));

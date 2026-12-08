@@ -25,7 +25,8 @@ class ConfigsCompatibilityTest {
     }
 
     @Test
-    void completeLegacyShapeRoundTripsWithoutStructuralChanges() throws Exception {
+    void legacyConfigRoundTripsWithRetiredOptionsRemoved() throws Exception {
+        Configs.resetToDefaults();
         Configs.Generic.ThirdPersonElytra.setBooleanValue(true);
         Configs.Generic.FastJoinButtonText.setValueFromString("Test Join");
         Configs.Generic.FastJoinButtonPort.setIntegerValue(24444);
@@ -39,8 +40,11 @@ class ConfigsCompatibilityTest {
         Configs.PermissionSettings.AdminList.setStrings(List.of("Same", "", "Same"));
 
         JsonObject expected = Configs.createRoot().deepCopy();
+        List<String> removedOptions = List.of("WoodStriping", "CreateGrassPath", "SignEdit");
+        JsonObject legacy = expected.deepCopy();
+        removedOptions.forEach(option -> legacy.getAsJsonObject("Generic").addProperty(option, false));
         Path input = temporaryDirectory.resolve("input.json");
-        Files.writeString(input, new GsonBuilder().setPrettyPrinting().create().toJson(expected));
+        Files.writeString(input, new GsonBuilder().setPrettyPrinting().create().toJson(legacy));
 
         Configs.resetToDefaults();
         Configs.loadFromFile(input, null);
@@ -49,6 +53,7 @@ class ConfigsCompatibilityTest {
 
         JsonObject actual = JsonParser.parseString(Files.readString(output)).getAsJsonObject();
         assertEquals(expected, actual);
+        removedOptions.forEach(option -> assertFalse(actual.getAsJsonObject("Generic").has(option), option));
         assertEquals(1, actual.get("config_version").getAsInt());
         assertTrue(actual.getAsJsonObject("Hitbox").has("ShowHitBox"));
         assertTrue(actual.getAsJsonObject("MiningAssistent").has("MiningAssistentStartX"));

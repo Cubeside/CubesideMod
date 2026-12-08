@@ -17,27 +17,14 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.BlockTransformer;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockTransformers;
-import net.minecraft.world.level.block.SignBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.LevelResource;
 import org.apache.logging.log4j.Level;
 
@@ -190,24 +177,6 @@ public class Events {
                     Configs.saveToFile();
                     Minecraft.getInstance().gui.chatListener().handleSystemMessage(Component.nullToEmpty("MiningAssistent set to: " + (Configs.MiningAssistent.MiningAssistentEnabled.getBooleanValue() ? "§atrue" : "§cfalse")), true);
                 }
-
-                while (KeyBinds.WOOD_STRIPING.consumeClick()) {
-                    Configs.Generic.WoodStriping.setBooleanValue(!Configs.Generic.WoodStriping.getBooleanValue());
-                    Configs.saveToFile();
-                    Minecraft.getInstance().gui.chatListener().handleSystemMessage(Component.nullToEmpty("WoodStriping set to: " + (Configs.Generic.WoodStriping.getBooleanValue() ? "§atrue" : "§cfalse")), true);
-                }
-
-                while (KeyBinds.CREATE_GRASS_PATH.consumeClick()) {
-                    Configs.Generic.CreateGrassPath.setBooleanValue(!Configs.Generic.CreateGrassPath.getBooleanValue());
-                    Configs.saveToFile();
-                    Minecraft.getInstance().gui.chatListener().handleSystemMessage(Component.nullToEmpty("CreateGrassPath set to: " + (Configs.Generic.CreateGrassPath.getBooleanValue() ? "§atrue" : "§cfalse")), true);
-                }
-
-                while (KeyBinds.EDIT_SIGN.consumeClick()) {
-                    Configs.Generic.SignEdit.setBooleanValue(!Configs.Generic.SignEdit.getBooleanValue());
-                    Configs.saveToFile();
-                    Minecraft.getInstance().gui.chatListener().handleSystemMessage(Component.nullToEmpty("SignEdit set to: " + (Configs.Generic.SignEdit.getBooleanValue() ? "§atrue" : "§cfalse")), true);
-                }
             }
 
             if (Configs.Chat.SaveMessagesToDatabase.getBooleanValue()) {
@@ -227,36 +196,6 @@ public class Events {
 
         // Font measurements can upload glyphs, so collect text before GPU render passes begin.
         LevelRenderEvents.COLLECT_SUBMITS.register(context -> MiningAssistent.render(context.poseStack(), context.submitNodeCollector()));
-
-        UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
-            ItemStack itemInHand = player.getItemInHand(hand);
-            BlockPos blockPos = hitResult.getBlockPos();
-            BlockState blockState = world.getBlockState(blockPos);
-
-            if (!Configs.Generic.WoodStriping.getBooleanValue() && canTransformBlock(itemInHand, BlockTransformers.AXE, SoundEvents.AXE_STRIP, world, blockPos, hitResult.getDirection())) {
-                return InteractionResult.FAIL;
-            }
-
-            if (!Configs.Generic.CreateGrassPath.getBooleanValue() && canTransformBlock(itemInHand, BlockTransformers.SHOVEL, SoundEvents.SHOVEL_FLATTEN, world, blockPos, hitResult.getDirection())) {
-                return InteractionResult.FAIL;
-            }
-
-            if (!Configs.Generic.SignEdit.getBooleanValue() && blockState.getBlock() instanceof SignBlock) {
-                return InteractionResult.FAIL;
-            }
-
-            return InteractionResult.PASS;
-        });
-    }
-
-    private static boolean canTransformBlock(ItemStack item, ResourceKey<BlockTransformer> key, Holder<SoundEvent> sound, net.minecraft.world.level.Level world, BlockPos pos, Direction face) {
-        Holder<BlockTransformer> transformer = item.get(DataComponents.BLOCK_TRANSFORMER);
-        if (transformer == null || !transformer.is(key)) {
-            return false;
-        }
-        return transformer.value().transforms().stream()
-                .filter(transform -> transform.sound().filter(sound::equals).isPresent() && !transform.disallowedFaces().contains(face))
-                .anyMatch(transform -> transform.blockStateProvider().value().getOptionalState(world, world.getRandom(), pos) != null);
     }
 
     public String getMapName(Minecraft client) {
